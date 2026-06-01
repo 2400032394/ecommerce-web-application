@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopping Cart</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:#f4f6f9;
+}
+
+nav{
+    background:#1e293b;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+.container{
+    width:90%;
+    max-width:900px;
+    margin:30px auto;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px;
+    margin-bottom:10px;
+    background:#f8fafc;
+    border-radius:10px;
+}
+
+button{
+    background:#ef4444;
+    color:white;
+    border:none;
+    padding:8px 15px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#dc2626;
+}
+
+.total{
+    margin-top:20px;
+    font-size:24px;
+    font-weight:bold;
+    color:#2563eb;
+}
+
+.checkout{
+    margin-top:20px;
+    width:100%;
+    padding:15px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+}
+
+.checkout:hover{
+    background:#1d4ed8;
+}
+
+</style>
+
+</head>
+<body>
+
+<nav>
+
+    <h2>ShopEase Cart</h2>
+
+    <div>
+        <a href="index.html">Store</a>
+        <a href="admin.html">Admin</a>
+    </div>
+
+</nav>
+
+<div class="container">
+
+    <h2>Your Shopping Cart</h2>
+
+    <div id="cartItems"></div>
+
+    <div class="total" id="totalPrice">
+        Total: ₹0
+    </div>
+
+    <button class="checkout" onclick="checkout()">
+        Proceed to Checkout
+    </button>
+
+</div>
+
+<script>
+
+let cart =
+JSON.parse(localStorage.getItem("cart"))
+|| [];
+
+function renderCart(){
+
+    const cartItems =
+    document.getElementById("cartItems");
+
+    cartItems.innerHTML="";
+
+    let total=0;
+
+    cart.forEach((item,index)=>{
+
+        total += item.price;
+
+        cartItems.innerHTML += `
+
+        <div class="cart-item">
+
+            <div>
+
+                <h3>${item.name}</h3>
+
+                <p>₹${item.price}</p>
+
+            </div>
+
+            <button onclick="removeItem(${index})">
+                Remove
+            </button>
+
+        </div>
+
+        `;
+
+    });
+
+    document.getElementById(
+        "totalPrice"
+    ).innerText =
+    "Total: ₹" + total;
+}
+
+function removeItem(index){
+
+    cart.splice(index,1);
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+    renderCart();
+}
+
+function checkout(){
+
+    if(cart.length===0){
+
+        alert("Cart is empty!");
+
+        return;
+    }
+
+    alert(
+        "Order Placed Successfully!"
+    );
+
+    localStorage.removeItem("cart");
+
+    location.reload();
+}
+
+renderCart();
+
+</script>
+
+</body>
+</html>

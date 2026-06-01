@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:#f4f6f9;
+}
+
+nav{
+    background:#1e293b;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+.container{
+    width:90%;
+    max-width:900px;
+    margin:30px auto;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+h2{
+    color:#2563eb;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-bottom:10px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    box-sizing:border-box;
+}
+
+button{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+.product{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#f8fafc;
+    padding:12px;
+    margin-top:10px;
+    border-radius:8px;
+}
+
+.delete-btn{
+    background:#ef4444;
+}
+
+.delete-btn:hover{
+    background:#dc2626;
+}
+
+</style>
+
+</head>
+<body>
+
+<nav>
+
+    <h2>Admin Dashboard</h2>
+
+    <div>
+        <a href="index.html">Store</a>
+        <a href="cart.html">Cart</a>
+    </div>
+
+</nav>
+
+<div class="container">
+
+    <h2>Add Product</h2>
+
+    <input
+        type="text"
+        id="productName"
+        placeholder="Product Name">
+
+    <input
+        type="number"
+        id="productPrice"
+        placeholder="Product Price">
+
+    <button onclick="addProduct()">
+        Add Product
+    </button>
+
+    <h2 style="margin-top:30px;">
+        Product Management
+    </h2>
+
+    <div id="productList"></div>
+
+</div>
+
+<script>
+
+let products =
+JSON.parse(localStorage.getItem("products"))
+|| [];
+
+function saveProducts(){
+
+    localStorage.setItem(
+        "products",
+        JSON.stringify(products)
+    );
+}
+
+function addProduct(){
+
+    const name =
+    document.getElementById("productName").value;
+
+    const price =
+    document.getElementById("productPrice").value;
+
+    if(name==="" || price===""){
+
+        alert("Fill all fields");
+
+        return;
+    }
+
+    products.push({
+        name:name,
+        price:price
+    });
+
+    saveProducts();
+
+    document.getElementById(
+        "productName"
+    ).value="";
+
+    document.getElementById(
+        "productPrice"
+    ).value="";
+
+    renderProducts();
+}
+
+function deleteProduct(index){
+
+    products.splice(index,1);
+
+    saveProducts();
+
+    renderProducts();
+}
+
+function renderProducts(){
+
+    const productList =
+    document.getElementById("productList");
+
+    productList.innerHTML="";
+
+    products.forEach((product,index)=>{
+
+        productList.innerHTML += `
+
+        <div class="product">
+
+            <div>
+
+                <h3>${product.name}</h3>
+
+                <p>₹${product.price}</p>
+
+            </div>
+
+            <button
+            class="delete-btn"
+            onclick="deleteProduct(${index})">
+
+            Delete
+
+            </button>
+
+        </div>
+
+        `;
+
+    });
+
+}
+
+renderProducts();
+
+</script>
+
+</body>
+</html>

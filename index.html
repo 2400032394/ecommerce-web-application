@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopEase Store</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:#f4f6f9;
+}
+
+nav{
+    background:#1e293b;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+}
+
+nav h2{
+    color:#60a5fa;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+.hero{
+    text-align:center;
+    padding:40px;
+    background:white;
+}
+
+.hero h1{
+    color:#2563eb;
+}
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+    padding:30px;
+}
+
+.product-card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.product-card:hover{
+    transform:translateY(-5px);
+}
+
+.product-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.product-info{
+    padding:15px;
+}
+
+.price{
+    color:#2563eb;
+    font-size:20px;
+    font-weight:bold;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+</style>
+
+</head>
+<body>
+
+<nav>
+
+    <h2>ShopEase</h2>
+
+    <div class="nav-links">
+        <a href="cart.html">Cart 🛒</a>
+        <a href="admin.html">Admin</a>
+        <a href="login.html">Logout</a>
+    </div>
+
+</nav>
+
+<div class="hero">
+
+    <h1>Welcome to ShopEase</h1>
+
+    <p>
+        Discover the latest gadgets and technology products.
+    </p>
+
+</div>
+
+<div class="products">
+
+    <div class="product-card">
+
+        <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600" alt="Laptop">
+
+        <div class="product-info">
+
+            <h3>Gaming Laptop</h3>
+
+            <p class="price">₹55,000</p>
+
+            <button onclick="addToCart('Gaming Laptop',55000)">
+                Add To Cart
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="product-card">
+
+        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600" alt="Phone">
+
+        <div class="product-info">
+
+            <h3>Smart Phone</h3>
+
+            <p class="price">₹25,000</p>
+
+            <button onclick="addToCart('Smart Phone',25000)">
+                Add To Cart
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="product-card">
+
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600" alt="Headphones">
+
+        <div class="product-info">
+
+            <h3>Headphones</h3>
+
+            <p class="price">₹3,000</p>
+
+            <button onclick="addToCart('Headphones',3000)">
+                Add To Cart
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="product-card">
+
+        <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=600" alt="Watch">
+
+        <div class="product-info">
+
+            <h3>Smart Watch</h3>
+
+            <p class="price">₹5,000</p>
+
+            <button onclick="addToCart('Smart Watch',5000)">
+                Add To Cart
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function addToCart(name,price){
+
+    let cart =
+    JSON.parse(
+        localStorage.getItem("cart")
+    ) || [];
+
+    cart.push({
+        name:name,
+        price:price
+    });
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+    alert(name + " added to cart!");
+}
+
+</script>
+
+</body>
+</html>
